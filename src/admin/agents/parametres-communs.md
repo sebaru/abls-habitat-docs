@@ -48,7 +48,7 @@ Voir [Configuration et précédence](configuration.md).
 
 | Clé JSON | Variable d'environnement | Option | Type | Défaut | Description |
 |---|---|---|---|---|---|
-| `tps` | `ABLS_TPS` | `--tps` | entier | `50` | Tours par seconde de la boucle principale |
+| `tps` | `ABLS_TPS` | `--tps` | entier | `50` | Tours par seconde de la boucle principale. Une valeur ≤ 0 ou non numérique issue du fichier ou de l'environnement est remplacée par `50`, avec avertissement. `--tps 0` est aussi remplacé par `50` ; `--tps -1` est considéré comme absent |
 | `dry_run` | `ABLS_DRY_RUN` | `--dry-run` | booléen | `false` | Simule les I/O sans les écrire réellement |
 | `log_level` | `ABLS_LOG_LEVEL` | — | entier | `6` (`LOG_INFO`) | Verbosité syslog, de `0` à `7` |
 | `config_file` | `ABLS_CONFIG_FILE` | — | chaîne | `/etc/abls/abls-agent.conf` | Fichier de configuration principal |

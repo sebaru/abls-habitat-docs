@@ -175,11 +175,14 @@ soulignés : `--agent-tech-id` alimente `agent_tech_id`.
 Chaque classe d'agent ajoute ses propres options ; consultez le
 [catalogue](catalogue/index.md) ou lancez `abls-agent-<classe> --help`.
 
-!!! warning "Deux limites des options en ligne de commande"
+!!! warning "Options en ligne de commande"
     - **Un drapeau ne sait que passer à `true`.** Il n'existe pas de `--no-dry-run` :
       pour désactiver une option activée dans le fichier, retirez-la du fichier.
-    - **Une option entière valant `0` est ignorée.** `--tps 0` n'a aucun effet ; la valeur
-      héritée de la source précédente est conservée.
+    - **`--tps 0` est appliqué**, puis remplacé par `50` avec un avertissement. De même,
+      une valeur `tps` négative ou non entière provenant du fichier ou de l'environnement
+      est remplacée par `50`. Le parseur générique traite toutefois `--tps -1` comme une
+      option non fournie ; un argument CLI non entier est rejeté et la valeur précédente
+      est conservée.
 
 ---
 
