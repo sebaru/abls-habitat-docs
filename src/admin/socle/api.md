@@ -204,8 +204,20 @@ sudo journalctl -u abls-habitat-api.service -f
 Contrôle de bon fonctionnement :
 
 ```bash
-curl -sS https://votre-api.example.com/status
+curl -sS https://votre-api.example.com/ping
 ```
+
+Le détail de supervision est disponible via `GET /status` pour un utilisateur
+authentifié ayant un niveau d'accès d'au moins 6 dans le domaine indiqué :
+
+```bash
+curl -sS -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+         -H "X-ABLS-DOMAIN: ${DOMAIN_UUID}" \
+         https://votre-api.example.com/status
+```
+
+Remplacez `ACCESS_TOKEN` par un jeton valide et `DOMAIN_UUID` par l'identifiant
+du domaine associé aux droits de l'utilisateur.
 
 ---
 

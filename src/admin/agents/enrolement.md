@@ -187,7 +187,7 @@ avec son heartbeat et sa version.
 Test manuel de joignabilité de l'API :
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://api.abls-habitat.fr/status
+curl -sS -o /dev/null -w '%{http_code}\n' https://api.abls-habitat.fr/ping
 ```
 
 ---
