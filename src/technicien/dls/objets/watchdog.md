@@ -41,6 +41,9 @@ Lors du positionnement en action, deux formes sont possibles :
 * `MON_WATCHDOG(consigne=N)` — relance le watchdog avec une valeur fixe (en dixièmes de secondes)
 * `MON_WATCHDOG(consigne=TECH_ID:ACRONYME_R)` — relance le watchdog avec la valeur d'un **registre**, permettant une consigne dynamique
 
+L'action réarme le watchdog uniquement au passage de sa demande de `FALSE` à `TRUE`. Quand la branche fausse est exécutée (après `dad`, le cas échéant), elle remet à zéro cette mémoire de front.
+Cette mémoire est portée par le watchdog lui-même : si plusieurs lignes pilotent le même watchdog, leurs appels `TRUE` et `FALSE` modifient la même mémoire, dans l'ordre d'exécution des lignes. Un appel `FALSE` autorise ainsi le prochain appel `TRUE` à le réarmer.
+
 !!! tip
     Un watchdog est `1` (vrai) tant que son compte à rebours n'a pas atteint zéro. Il passe à `0` (faux, échu) dès l'expiration de la consigne. Le repositionner via une action le relance.
 
