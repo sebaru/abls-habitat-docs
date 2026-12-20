@@ -16,8 +16,8 @@ Le `libelle` est facultatif. Le module qui déclare le trigger en est le **propr
 
 ## Demander et utiliser une impulsion
 
-Un trigger peut être demandé en action par son propriétaire ou par un autre module.
-Seul le propriétaire peut le lire dans une condition.
+Un trigger est demandé en action par un autre module. Le propriétaire ne peut
+pas demander son propre trigger ; il est le seul à pouvoir le lire en condition.
 
 ```text
 /* Module TRAITEMENT : déclaration et réception */
@@ -45,11 +45,9 @@ de l'agent :
 
 1. Une action demande une impulsion. Tant que sa condition reste vraie, elle en
    redemande une à chaque tour du module demandeur.
-2. Au début du prochain tour du propriétaire, les demandes accumulées deviennent
-   une seule impulsion active. Toutes les conditions du propriétaire peuvent
-   la lire pendant ce tour.
-3. À la fin de ce tour, l'impulsion active est remise à zéro. Une demande reçue
-   pendant ce tour est conservée pour le tour suivant.
+2. La demande active immédiatement le trigger. Toutes les conditions du
+   propriétaire peuvent le lire pendant son prochain tour.
+3. À la fin de ce tour, l'impulsion active est remise à zéro.
 
 Plusieurs demandes avant un même tour du propriétaire sont donc fusionnées par un
 **OU logique** : elles produisent une seule impulsion, pas une file d'attente.
