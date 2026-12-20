@@ -14,14 +14,15 @@ Une caméra associée à une pièce se trouve donc sur le synoptique de cette pi
 
 ---
 
-## Consulter une image
+## Consulter une caméra
 
-L'image se rafraîchit automatiquement. Cliquez dessus pour l'agrandir.
+Le cadre affiche le flux fourni par la caméra. Selon son format, le navigateur peut afficher une
+vidéo ou une suite d'images qui se rafraîchissent automatiquement.
 
 !!! note "Ce n'est pas une vidéo fluide"
-    L'affichage est une suite d'images successives, pas un flux vidéo continu. C'est un choix
-    délibéré : cela consomme beaucoup moins de bande passante, ce qui compte quand vous
-    consultez depuis votre téléphone en déplacement.
+    Certaines caméras fournissent une suite d'images plutôt qu'une vidéo continue. Ce format
+    consomme moins de bande passante, ce qui compte quand vous consultez depuis votre téléphone
+    en déplacement.
 
 ---
 
@@ -33,6 +34,7 @@ L'image se rafraîchit automatiquement. Cliquez dessus pour l'agrandir.
 | Rien ne s'affiche du tout | Votre niveau d'accès ne permet pas de voir cette caméra |
 | Image très saccadée | Connexion réseau lente ; cela s'améliore en Wi-Fi |
 | Image noire de jour | Objectif obstrué ou caméra déplacée |
+| Message de format non pris en charge | Le navigateur mobile ne sait pas lire le format fourni ; essayez un autre navigateur ou demandez au responsable de configurer un flux compatible |
 
 Si le problème persiste, signalez-le au responsable de l'habitat.
 
