@@ -27,6 +27,7 @@ Ils portent l'état interne de votre automatisme.
 
 | Type | Nom | Comportement | Page |
 |---|---|---|---|
+| `_TRIGGER` | Trigger | Impulsion d'un tour du module propriétaire | [Triggers](trigger.md) |
 | `_B` | Bistable | Maintenu jusqu'à remise à zéro explicite | [Bistables](bistables.md) |
 | `_M` | Monostable | Retombe dès que sa condition est fausse | [Monostables](monostables.md) |
 | `_R` | Registre | Valeur numérique, consignes et calculs | [Registres](registres.md) |

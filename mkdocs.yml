@@ -82,6 +82,7 @@ nav:
    - Objets D.L.S:
      - technicien/dls/objets/index.md
      - Entrées T.O.R _DI: technicien/dls/objets/di.md
+     - Triggers _TRIGGER: technicien/dls/objets/trigger.md
      - Sorties T.O.R _DO: technicien/dls/objets/do.md
      - Entrées analogiques _AI: technicien/dls/objets/ai.md
      - Sorties analogiques _AO: technicien/dls/objets/ao.md
