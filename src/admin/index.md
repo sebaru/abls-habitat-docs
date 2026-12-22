@@ -51,7 +51,7 @@ flowchart TD
 | Objet | Identifiant | Où il est défini |
 |---|---|---|
 | **Domaine** | `domain_uuid` + `domain_secret` | Créé depuis la [Console](https://console.abls-habitat.fr) |
-| **Serveur** | `server_uuid` | Généré automatiquement au premier démarrage d'un agent |
+| **Serveur** | `server_uuid` | Généré et enregistré automatiquement s'il est absent |
 | **Agent** | `agent_classe` + `agent_tech_id` | Choisi par vous, déclaré dans la Console |
 | **Service** | `abls-agent-<classe>@<tech_id>.service` | Fourni par le paquet |
 | **Configuration** | `/etc/abls/abls-agent*.conf` | Fichiers JSON, voir [configuration](agents/configuration.md) |

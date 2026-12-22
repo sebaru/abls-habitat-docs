@@ -103,7 +103,7 @@ Un module peut référencer les objets d'un autre module via la syntaxe `AUTRE_M
 ### Serveur
 
 Machine physique ou virtuelle qui héberge un ou plusieurs agents.
-Identifiée par un `server_uuid`, généré automatiquement au premier démarrage.
+Identifiée par un `server_uuid`, généré et enregistré automatiquement s'il est absent.
 
 ### Synoptique
 

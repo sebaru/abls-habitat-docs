@@ -224,9 +224,9 @@ L'agent refuse de démarrer si l'un de ces contrôles échoue :
 | Mode normal | `domain_secret` | `There is no 'domain_secret', in config, exiting.` |
 | [Mode standalone](standalone.md) | `master_hostname` | `There is no 'master_hostname', in config, exiting.` |
 
-`server_uuid` fait exception : s'il est absent, l'agent en génère un et journalise
-`There is no 'server_uuid', creating one.` Pensez à le figer avec `--save` si vous voulez
-qu'il survive à une réinstallation.
+En mode normal, si `server_uuid` est absent, l'agent en génère un et active automatiquement
+la sauvegarde de la configuration, comme avec `--save`.
+Pour une réinstallation, fournissez l'UUID existant avec `--server-uuid`.
 
 ---
 

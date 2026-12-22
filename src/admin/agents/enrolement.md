@@ -86,7 +86,7 @@ sequenceDiagram
     participant ML as MQTT local (master)
 
     A->>A: Résout sa configuration (ENV, FILE, ARGV)
-    A->>A: Génère un server_uuid si absent
+    A->>A: Vérifie le server_uuid enregistré
     A->>API: POST /run/agent/config (signé HMAC-SHA256)
     API-->>A: enable, log_level, mqtt_hostname/port/password,<br/>mqtt_over_ssl, mqtt_qos, master_hostname
     A->>MA: Connexion, abonnements TEST et LOG, testament STATUS

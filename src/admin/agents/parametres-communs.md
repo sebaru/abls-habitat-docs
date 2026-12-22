@@ -14,7 +14,7 @@ Voir [Configuration et précédence](configuration.md).
 | Clé JSON | Variable d'environnement | Option | Type | Défaut | Obligatoire |
 |---|---|---|---|---|---|
 | `agent_tech_id` | `ABLS_AGENT_TECH_ID` | `--agent-tech-id` | chaîne | — | **oui** |
-| `server_uuid` | `ABLS_SERVER_UUID` | `--server-uuid` | chaîne | généré | non |
+| `server_uuid` | `ABLS_SERVER_UUID` | `--server-uuid` | chaîne | généré et enregistré si absent | non |
 
 `agent_classe` n'est pas configurable : elle est fixée par le binaire lui-même
 (`abls-agent-modbus` est toujours de classe `modbus`).
