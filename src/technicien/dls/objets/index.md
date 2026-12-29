@@ -65,7 +65,6 @@ Ils portent l'état interne de votre automatisme.
 | Type | Nom | Usage | Page |
 |---|---|---|---|
 | `_PID` | Régulateur | Asservissement continu | [Régulateurs](pid.md) |
-| `_BUS` | Bus | Échange entre modules | [Bus](bus.md) |
 
 ---
 

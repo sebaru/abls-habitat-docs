@@ -97,7 +97,6 @@ nav:
      - Watchdog _WATCHDOG: technicien/dls/objets/watchdog.md
      - Visuels _I: technicien/dls/objets/visuels.md
      - Régulateurs _PID: technicien/dls/objets/pid.md
-     - Bus _BUS: technicien/dls/objets/bus.md
    - Exemples commentés:
      - technicien/dls/exemples/index.md
      - Éclairage centralisé: technicien/dls/exemples/eclairage.md
