@@ -45,12 +45,13 @@ Le préfixe `/` est interdit directement devant un trigger, aussi bien en condit
 ## Cycle de l'impulsion
 
 1. Une demande est mise en attente, sans modifier l'impulsion active.
-2. À la fin du tour global, après l'exécution de tous les modules, l'agent
+2. Au début du tour global, avant l'exécution des modules, l'agent
    applique les demandes et vide l'attente.
-3. Tous les modules lisent la même valeur pendant le tour suivant, quel que soit
-   leur ordre d'exécution. La lecture ne consomme pas l'impulsion.
+3. Tous les modules lisent la même valeur pendant ce tour, quel que soit leur
+   ordre d'exécution. La lecture ne consomme pas l'impulsion.
 
-Plusieurs demandes au cours d'un même tour sont fusionnées, pas mises en file
+Une demande émise par un module reste en attente jusqu'au début du tour suivant.
+Plusieurs demandes entre deux applications sont fusionnées, pas mises en file
 d'attente. L'impulsion est publiée sur **front montant** de la demande : une
 demande renouvelée à chaque tour ne produit qu'une seule impulsion. Il faut
 un tour global sans demande pour réarmer le trigger.
