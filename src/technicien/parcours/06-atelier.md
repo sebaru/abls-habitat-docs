@@ -110,6 +110,10 @@ Pour un cadran, renseignez en plus :
 - L'**unité** (°C, %, kWh…)
 - La **valeur min** et **valeur max** pour calibrer l'affichage
 
+Un cadran relié à un registre (`_R`) peut être rendu **modifiable** depuis le synoptique avec
+l'option D.L.S `rw` : voir [les visuels](../dls/objets/visuels.md#les-cadrans-modifiables).
+Il est alors encadré de bleu, et un clic ouvre une fenêtre de saisie.
+
 ### Boutons
 
 Les boutons permettent à l'utilisateur d'interagir avec le domaine (commande manuelle d'une sortie, envoi d'une commande D.L.S).

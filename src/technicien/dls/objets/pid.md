@@ -50,11 +50,11 @@ Toutes les options désignent obligatoirement des [registres](registres.md) (`_R
 
 ```dls
 #define TEMP_DEPART   <-> _R(libelle="Température de départ mesurée", unite="°C");
-#define TEMP_CONSIGNE <-> _R(libelle="Consigne de départ", unite="°C", rw);
+#define TEMP_CONSIGNE <-> _R(libelle="Consigne de départ", unite="°C");
 
-#define PID_KP  <-> _R(libelle="Gain proportionnel", rw);
-#define PID_KI  <-> _R(libelle="Gain intégral", rw);
-#define PID_KD  <-> _R(libelle="Gain dérivé", rw);
+#define PID_KP  <-> _R(libelle="Gain proportionnel");
+#define PID_KI  <-> _R(libelle="Gain intégral");
+#define PID_KD  <-> _R(libelle="Gain dérivé");
 #define PID_MIN <-> _R(libelle="Ouverture minimale", unite="%");
 #define PID_MAX <-> _R(libelle="Ouverture maximale", unite="%");
 
@@ -63,9 +63,19 @@ Toutes les options désignent obligatoirement des [registres](registres.md) (`_R
 
 #define REGULATION_ACTIVE <-> _B(libelle="Régulation en service");
 
+/* Cadrans modifiables depuis un synoptique */
+#define VISU_CONSIGNE <-> _I(input=TEMP_CONSIGNE, min=20, max=70, rw);
+#define VISU_KP       <-> _I(input=PID_KP, rw);
+#define VISU_KI       <-> _I(input=PID_KI, rw);
+#define VISU_KD       <-> _I(input=PID_KD, rw);
+
 /* Initialisation des gains au démarrage */
-- _START -> PID_KP = 2.0, PID_KI = 0.05, PID_KD = 0.0,
-            PID_MIN = 0.0, PID_MAX = 100.0;
+- _START -> { - 2.0   -> PID_KP;
+              - 0.05  -> PID_KI;
+              - 0.0   -> PID_KD;
+              - 0.0   -> PID_MIN;
+              - 100.0 -> PID_MAX;
+            }
 
 /* Calcul du PID tant que la régulation est active */
 - REGULATION_ACTIVE -> _PID( input=TEMP_DEPART, consigne=TEMP_CONSIGNE,
@@ -74,7 +84,7 @@ Toutes les options désignent obligatoirement des [registres](registres.md) (`_R
                              output=VANNE );
 
 /* Report sur la sortie analogique */
-- REGULATION_ACTIVE -> AO_VANNE = VANNE;
+- REGULATION_ACTIVE -> { - VANNE -> AO_VANNE; }
 
 /* Remise à zéro de l'intégrale quand la régulation est coupée */
 - /REGULATION_ACTIVE -> _PID( reset=1, input=TEMP_DEPART );
@@ -108,9 +118,10 @@ Une méthode pragmatique, dans cet ordre :
 3. **`kd` reste souvent à zéro.** Sur des grandeurs thermiques bruitées, le terme dérivé amplifie
    le bruit plus qu'il n'aide.
 
-!!! tip "Déclarez les gains en `rw`"
-    Avec l'option `rw`, les registres de gains sont modifiables depuis un synoptique.
-    Vous réglez la boucle en observant la réponse réelle, sans recompiler le module.
+!!! tip "Affichez les gains dans des cadrans `rw`"
+    Un [cadran modifiable](visuels.md#les-cadrans-modifiables) `_I(input=PID_KP, rw)` permet de
+    régler un gain depuis un synoptique. Vous réglez la boucle en observant la réponse réelle,
+    sans recompiler le module.
 
 ---
 

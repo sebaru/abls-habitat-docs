@@ -58,6 +58,16 @@ Certains visuels affichent un nombre : une température, une consommation, un po
 Les cadrans à jauge changent de couleur selon des seuils réglés par votre technicien : vert dans
 la plage normale, orange puis rouge au-delà.
 
+### Modifier une consigne
+
+Un cadran **encadré de bleu** est modifiable : cliquez dessus, saisissez la nouvelle valeur, puis
+validez. Un cadran encadré de vert est en lecture seule.
+
+!!! note "La valeur saisie est bornée"
+    Une valeur hors de la plage prévue par votre technicien est ramenée au minimum ou au maximum.
+    Selon l'état de l'installation, un cadran peut aussi repasser en lecture seule, par exemple
+    en mode automatique.
+
 ---
 
 ## Agir sur un équipement
