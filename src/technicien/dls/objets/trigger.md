@@ -2,7 +2,8 @@
 
 Un trigger transmet une **demande d'impulsion** à un module D.L.S. Contrairement à un
 [bistable](bistables.md), il ne mémorise pas un état durable : l'impulsion est visible
-pendant un seul tour d'exécution de son module propriétaire.
+pendant un seul tour global de l'agent D.L.S.
+[
 
 ## Déclaration
 
@@ -16,8 +17,8 @@ Le `libelle` est facultatif. Le module qui déclare le trigger en est le **propr
 
 ## Demander et utiliser une impulsion
 
-Un trigger est demandé en action par son propriétaire ou par un autre module.
-Seul le propriétaire peut le lire en condition.
+Tout module du même agent peut demander une impulsion en action ou lire le trigger
+en condition. Dans un autre module, utilisez `MODULE:TRIGGER`.
 
 ```text
 /* Module TRAITEMENT : déclaration et réception */
@@ -32,34 +33,27 @@ Seul le propriétaire peut le lire en condition.
 ```text
 /* Module COMMANDE : demande adressée au module TRAITEMENT */
 #define BOUTON <-> _DI(libelle="Bouton de demande");
+#define DEMANDE_VUE <-> _B(libelle="Impulsion reçue");
 
 - BOUTON -> TRAITEMENT:DEMANDE;
+- TRAITEMENT:DEMANDE -> DEMANDE_VUE;
 ```
 
 Le préfixe `/` est interdit directement devant un trigger, aussi bien en condition
-(`/DEMANDE`) qu'en action (`/TRAITEMENT:DEMANDE`). Un autre module ne peut
-pas lire `TRAITEMENT:DEMANDE` en condition.
+(`/DEMANDE`) qu'en action (`/TRAITEMENT:DEMANDE`).
 
 ## Cycle de l'impulsion
 
-Le cycle de référence est **le tour du module propriétaire**, et non un tour global
-de l'agent :
+1. Une demande est mise en attente, sans modifier l'impulsion active.
+2. À la fin du tour global, après l'exécution de tous les modules, l'agent
+   applique les demandes et vide l'attente.
+3. Tous les modules lisent la même valeur pendant le tour suivant, quel que soit
+   leur ordre d'exécution. La lecture ne consomme pas l'impulsion.
 
-1. Une action demande une impulsion. Tant que sa condition reste vraie, elle en
-   redemande une à chaque tour du module demandeur.
-2. La demande est mise en attente, sans modifier l'impulsion active, même si
-   elle provient du propriétaire lui-même.
-3. À la fin du tour du propriétaire, les demandes en attente sont appliquées :
-   elles remplacent l'impulsion active, puis l'attente est remise à zéro.
-4. Toutes les conditions du propriétaire peuvent lire l'impulsion pendant le
-   tour suivant. Sans nouvelle demande, elle disparaît à la fin de ce tour.
-
-Plusieurs demandes avant une même application sont donc fusionnées par un
-**OU logique** : elles produisent une seule impulsion, pas une file d'attente.
-Une demande externe reçue avant un tour du propriétaire n'est pas visible pendant
-ce tour : elle est appliquée à sa fin et lue au tour suivant. Des demandes entre
-deux applications successives peuvent produire des impulsions sur deux tours
-consécutifs.
+Plusieurs demandes au cours d'un même tour sont fusionnées, pas mises en file
+d'attente. L'impulsion est publiée sur **front montant** de la demande : une
+demande renouvelée à chaque tour ne produit qu'une seule impulsion. Il faut
+un tour global sans demande pour réarmer le trigger.
 
 !!! warning "Pas de sauvegarde"
     Les impulsions en attente ne sont pas sauvegardées lors d'un rechargement ou
