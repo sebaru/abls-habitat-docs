@@ -2,26 +2,28 @@
 
 Le module **SYS** expose un ensemble de bits positionnés automatiquement par le moteur D.L.S. Ces bits sont accessibles en lecture depuis n'importe quel module, via le préfixe `SYS:`.
 
-Ils se divisent en trois catégories : les **tops horodatés** (monostables périodiques), les **bascules horodatées** (bistables périodiques) et les **bits d'alerte** (entrées TOR gérées par les connecteurs).
+Ils se divisent en trois catégories : les **tops horodatés** (triggers périodiques), les **bascules horodatées** (bistables périodiques) et les **bits d'alerte** (entrées TOR gérées par les connecteurs).
 
 ---
 
 ## Les tops horodatés
 
-Les tops horodatés sont des [monostables](objets/monostables.md) (`_M`) positionnés à `TRUE` une fois par période, puis remis à `FALSE` à la fin du même cycle D.L.S. Ils permettent donc de déclencher une action **exactement une fois** par période.
+Les tops horodatés sont des [triggers](objets/trigger.md) (`_TRIGGER`) dont l'impulsion est émise par le moteur D.L.S une fois par période. Elle est visible par tous les modules pendant un seul tour global, puis retombe d'elle-même au tour suivant. Ils permettent donc de déclencher une action **exactement une fois** par période.
+
+Ces triggers sont en **lecture seule** : aucun module, y compris `SYS`, ne peut les déclencher (`- ... -> SYS:TOP_1SEC;` est refusé à la compilation). Comme pour tout trigger, le préfixe `/` est interdit devant eux (`/SYS:TOP_1SEC`).
 
 | Acronyme | Classe | Période | Description |
 |:---------|:-------|:-------:|:------------|
-| `SYS:TOP_5HZ` | `_M` | 200 ms | Impulsion toutes les 1/5 de secondes |
-| `SYS:TOP_2HZ` | `_M` | 500 ms | Impulsion toutes les demi-secondes |
-| `SYS:TOP_1SEC` | `_M` | 1 s | Impulsion toutes les secondes |
-| `SYS:TOP_5SEC` | `_M` | 5 s | Impulsion toutes les 5 secondes |
-| `SYS:TOP_10SEC` | `_M` | 10 s | Impulsion toutes les 10 secondes |
-| `SYS:TOP_1MIN` | `_M` | 1 min | Impulsion toutes les minutes |
+| `SYS:TOP_5HZ` | `_TRIGGER` | 200 ms | Impulsion toutes les 1/5 de secondes |
+| `SYS:TOP_2HZ` | `_TRIGGER` | 500 ms | Impulsion toutes les demi-secondes |
+| `SYS:TOP_1SEC` | `_TRIGGER` | 1 s | Impulsion toutes les secondes |
+| `SYS:TOP_5SEC` | `_TRIGGER` | 5 s | Impulsion toutes les 5 secondes |
+| `SYS:TOP_10SEC` | `_TRIGGER` | 10 s | Impulsion toutes les 10 secondes |
+| `SYS:TOP_1MIN` | `_TRIGGER` | 1 min | Impulsion toutes les minutes |
 
 ### SYS:TOP_1SEC
 
-`SYS:TOP_1SEC` est un monostable positionné à `TRUE` **une fois par seconde** par le moteur D.L.S, puis remis automatiquement à `FALSE` à la fin du même cycle.
+`SYS:TOP_1SEC` est un trigger dont l'impulsion est émise **une fois par seconde** par le moteur D.L.S, et visible pendant un seul tour global.
 
 Il est typiquement utilisé pour :
 
@@ -36,7 +38,7 @@ Exemple d'usage :
 
 ### SYS:TOP_1MIN
 
-`SYS:TOP_1MIN` est un monostable positionné à `TRUE` **une fois par minute** par le moteur D.L.S, puis remis automatiquement à `FALSE` à la fin du même cycle.
+`SYS:TOP_1MIN` est un trigger dont l'impulsion est émise **une fois par minute** par le moteur D.L.S, et visible pendant un seul tour global.
 
 Il est utilisé pour des actions moins fréquentes comme :
 

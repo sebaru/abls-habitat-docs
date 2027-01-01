@@ -56,6 +56,14 @@ d'attente. L'impulsion est publiée sur **front montant** de la demande : une
 demande renouvelée à chaque tour ne produit qu'une seule impulsion. Il faut
 un tour global sans demande pour réarmer le trigger.
 
+## Triggers système
+
+Les tops horodatés `SYS:TOP_*` (voir [les bits système](../bits-systeme.md)) sont des
+triggers du module `SYS` dont l'impulsion est émise par le moteur D.L.S lui-même.
+Ils se lisent comme tout trigger, mais aucun module, y compris `SYS`, ne peut
+déclencher un trigger de `SYS` : la compilation échoue avec
+`TRIGGER 'SYS:...' is read-only`.
+
 !!! warning "Pas de sauvegarde"
     Les impulsions en attente ne sont pas sauvegardées lors d'un rechargement ou
     d'un redémarrage. L'API et l'agent D.L.S doivent prendre en charge la même
