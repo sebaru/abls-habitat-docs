@@ -86,18 +86,21 @@ La sortie suit l'état de la bascule : active pendant 1 seconde, puis inactive p
 
 ## Les bits d'alerte
 
-Les bits d'alerte sont des [entrées TOR](objets/di.md) (`_DI`) du module `SYS`, positionnées depuis un module lorsqu'une demande d'alerte est émise.
+Les bits d'alerte sont des [triggers](objets/trigger.md) (`_TRIGGER`) du module `SYS`, déclarés par le package `Agent_dls`. Contrairement aux tops horodatés, n'importe quel module peut les déclencher.
 
-| Acronyme | Classe | Positionné par | Description |
-|:---------|:-------|:--------------:|:------------|
-| `SYS:TOP_ALERTE_1` | `_DI` | Connecteur externe | Demande d'alerte priorité 1 |
-| `SYS:TOP_ALERTE_2` | `_DI` | Connecteur externe | Demande d'alerte priorité 2 |
+| Acronyme | Classe | Déclenché par | Description |
+|:---------|:-------|:-------------:|:------------|
+| `SYS:TOP_ALERTE_1` | `_TRIGGER` | Module D.L.S | Demande d'alerte priorité 1 |
+| `SYS:TOP_ALERTE_2` | `_TRIGGER` | Module D.L.S | Demande d'alerte priorité 2 |
 
 ### SYS:TOP_ALERTE_1 et SYS:TOP_ALERTE_2
 
-Ces deux bits sont des entrées TOR gérées par un connecteur ou un service externe au moteur D.L.S. Ils signalent qu'une **demande d'alerte** a été émise par un cmodule (détecteur d'intrusion, capteur de présence, bouton poussoir d'urgence, etc.).
+Un module (détecteur d'intrusion, capteur de présence, bouton poussoir d'urgence, etc.) déclenche l'un de ces triggers pour émettre une **demande d'alerte**. Comme tout trigger, l'impulsion part sur front montant de la demande et dure un tour global ; tous les modules peuvent la lire.
 
 Exemple d'usage :
+
+    /* Émission d'une demande d'alerte par un module */
+    - MALA_OPEN -> SYS:TOP_ALERTE_1;
 
     /* Si une demande d'alerte est reçue, déclencher la sirène et notifier */
     - SYS:TOP_ALERTE_1 → SIRENE;

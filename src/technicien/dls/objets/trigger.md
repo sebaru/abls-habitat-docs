@@ -61,8 +61,11 @@ un tour global sans demande pour réarmer le trigger.
 Les tops horodatés `SYS:TOP_*` (voir [les bits système](../bits-systeme.md)) sont des
 triggers du module `SYS` dont l'impulsion est émise par le moteur D.L.S lui-même.
 Ils se lisent comme tout trigger, mais aucun module, y compris `SYS`, ne peut
-déclencher un trigger de `SYS` : la compilation échoue avec
-`TRIGGER 'SYS:...' is read-only`.
+déclencher ces tops de fréquence (`TOP_5HZ`, `TOP_2HZ`, `TOP_1SEC`, `TOP_5SEC`,
+`TOP_10SEC`, `TOP_1MIN`) : la compilation échoue avec
+`TRIGGER 'SYS:...' is read-only`. Les autres triggers de `SYS`, comme les demandes
+d'alerte `SYS:TOP_ALERTE_1` et `SYS:TOP_ALERTE_2`, peuvent être déclenchés par
+tout module.
 
 !!! warning "Pas de sauvegarde"
     Les impulsions en attente ne sont pas sauvegardées lors d'un rechargement ou
