@@ -39,9 +39,9 @@ Quelques exemples typiques :
 ## Les règles à respecter
 
 !!! warning "Écrivez la commande exactement"
-    Le texte doit correspondre à ce qui a été programmé, espaces et majuscules compris.
-    Une commande mal orthographiée est simplement ignorée — vous ne recevrez aucun message
-    d'erreur.
+    Utilisez le texte programmé ; la casse et les espaces en début ou fin sont ignorés.
+    Une recherche partielle est possible : si plusieurs choix correspondent, ils sont proposés
+    sans exécuter de commande. Une commande inconnue reçoit une réponse indiquant qu'elle n'a pas été trouvée.
 
 !!! tip "Désactivez le correcteur automatique"
     Sur téléphone, le correcteur transforme volontiers `POMPE_PAC` en autre chose.

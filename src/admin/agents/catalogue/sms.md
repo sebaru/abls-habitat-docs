@@ -7,8 +7,8 @@ Envoie et reçoit des **SMS**, soit par un modem GSM local, soit par l'API SMS d
 ## Rôle
 
 - Envoie les notifications déclarées en D.L.S avec l'option `notif_sms`.
-- Reçoit les **commandes texte** envoyées par les utilisateurs et les transforme en entrées
-  D.L.S (option `map_sms`).
+- Reçoit les **commandes texte** envoyées par les utilisateurs et les transforme en impulsions
+  sur des triggers D.L.S (option `map_sms`).
 
 ---
 
@@ -125,7 +125,7 @@ Les destinataires ne se configurent pas ici : ce sont les **utilisateurs du doma
 renseigné leur numéro de téléphone et demandé à être notifiés.
 Voir [Être notifié](../../../utilisateur/notifications.md).
 
-De même, les **commandes texte** acceptées sont définies en D.L.S par les objets portant
+De même, les **commandes texte** acceptées sont définies en D.L.S par les triggers portant
 l'option `map_sms`, et les droits d'émission dépendent du niveau d'habilitation de
 l'utilisateur.
 

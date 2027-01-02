@@ -9,10 +9,10 @@ et un **organe de commande** : il envoie des alertes et reçoit des ordres par m
 
 | Famille | Disponible | Usage |
 |---|---|---|
-| `DI` — entrées T.O.R | oui, **virtuelles** | Une par commande texte déclarée avec `map_sms` |
+| `TRIGGER` — impulsions D.L.S | oui | Une commande texte déclarée avec `map_sms` |
 | `DO`, `AI`, `AO` | non | — |
 
-Les entrées ne sont pas mappées manuellement : elles sont créées par la déclaration D.L.S
+Les triggers ne sont pas mappés manuellement : ils sont créés par la déclaration D.L.S
 elle-même.
 
 ---
@@ -41,20 +41,22 @@ Les destinataires sont les **utilisateurs du domaine** ayant renseigné leur num
 
 ## Recevoir une commande
 
-L'option `map_sms` sur une entrée T.O.R crée une **commande texte** :
+L'option `map_sms` sur un `_TRIGGER` crée une **commande texte** :
 
 ```dls
-#define O_TXT_POMPE_ON  <-> _DI(map_sms="POMPE ON");
-#define O_TXT_POMPE_OFF <-> _DI(map_sms="POMPE OFF");
+#define O_TXT_POMPE_ON  <-> _TRIGGER(libelle="Demande de démarrage de la pompe", map_sms="POMPE ON");
+#define O_TXT_POMPE_OFF <-> _TRIGGER(libelle="Demande d'arrêt de la pompe", map_sms="POMPE OFF");
 
 - O_TXT_POMPE_ON  -> DEMARRER_POMPE;
 - O_TXT_POMPE_OFF -> /DEMARRER_POMPE;
 ```
 
-L'utilisateur envoie `POMPE ON` au numéro du domaine ; l'entrée passe à `1` le temps d'un tour,
-comme une impulsion.
+L'utilisateur envoie `POMPE ON` au numéro du domaine ; le trigger émet une impulsion au
+prochain tour global D.L.S. La commande est stockée dans `mnemos_TRIGGER.map_sms`,
+en majuscules et sans espaces de début ou de fin (64 caractères maximum).
+La colonne est nullable : sans option, ou avec une commande vide, elle vaut `NULL`.
 
-!!! note "L'entrée est fugitive"
+!!! note "Le trigger est fugitif"
     Une commande texte se comporte comme une impulsion, pas comme un état maintenu.
     Pour mémoriser, passez par un [bistable](../dls/objets/bistables.md).
 
@@ -66,13 +68,27 @@ Le schéma le plus utile est la **demande d'information** : une commande texte q
 l'envoi d'un message de réponse.
 
 ```dls
-#define O_TXT_TEMP <-> _DI(map_sms="TEMP");
+#define O_TXT_TEMP <-> _TRIGGER(libelle="Demande des températures", map_sms="TEMP");
 #define MSG_TEMP   <-> _MSG(type=etat,
                             libelle="Salon $TEMP:SALON degrés, jardin $TEMP:JARDIN degrés",
                             notif_sms);
 
 - O_TXT_TEMP -> MSG_TEMP;
 ```
+
+La recherche utilise `POST /run/trigger/search_txt` avec `{"texte":"TEMP"}`.
+Elle privilégie une correspondance exacte, puis recherche une sous-chaîne littérale.
+Plusieurs résultats sont proposés à l'utilisateur, sans exécution.
+La liste de la console provient de `GET /trigger/list`.
+
+!!! warning "Migration"
+    Déployer l'API et l'agent D.L.S avec le transport `SET_TRIGGER/<tech_id>/<acronyme>`,
+    migrer les sources custom et les packages locaux, puis recompiler/recharger les plugins
+    avant de mettre à jour SMS et IMSG. L'ancien endpoint et les mappings `_COMMAND_TEXT`
+    sont conservés pour la transition ; ne les supprimer qu'après vérification de toutes les commandes.
+    Modifier seulement le source développé d'un module packagé ne suffit pas.
+    Pour Ozoir, utiliser le package local `SRC_DLS_OZOIR/package/Gestion_volet_somfy_3_etats.dls`
+    (LOCK/UNLOCK), et non la variante partagée STATIC (AUTO/MANU).
 
 ---
 

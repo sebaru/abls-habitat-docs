@@ -32,8 +32,8 @@ Le module est organisé en sections commentées, dans un ordre stable :
 ```dls
 /* Bits de consommation du module */
   #define DI_POS_TELE  <-> _DI;                           /* Position du télérupteur */
-  #define O_TXT_START  <-> _DI(map_sms="POMPE_PAC ON");   /* Ordre SMS de démarrage */
-  #define O_TXT_STOP   <-> _DI(map_sms="POMPE_PAC OFF");  /* Ordre SMS d'arrêt */
+  #define O_TXT_START  <-> _TRIGGER(libelle="Demande de démarrage de la pompe PAC", map_sms="POMPE_PAC ON");
+  #define O_TXT_STOP   <-> _TRIGGER(libelle="Demande d'arrêt de la pompe PAC", map_sms="POMPE_PAC OFF");
 
 /* Bits de production du module */
   #define DO_ACT_TELE        <-> _DO;   /* Commande du télérupteur */
@@ -193,7 +193,7 @@ révèle un cycle court avant que l'équipement ne casse.
 ### Commande par SMS
 
 ```dls
-#define O_TXT_START <-> _DI(map_sms="POMPE_PAC ON");
+#define O_TXT_START <-> _TRIGGER(libelle="Demande de démarrage de la pompe PAC", map_sms="POMPE_PAC ON");
 ```
 
 L'option `map_sms` suffit à créer la commande texte. Voir

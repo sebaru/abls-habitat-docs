@@ -2,7 +2,8 @@
 
 L'agent IMSG permet d'envoyer et de recevoir des messages XMPP/Jabber depuis le cœur ABLS-Habitat vers les utilisateurs autorisés.
 
-Il est conçu pour utiliser la pile ABLS standard avec le module HTTP local, le broker MQTT interne et les services de mapping pour transformer les commandes textuelles en actions D.L.S.
+Il utilise la pile ABLS standard, le broker MQTT interne et les commandes `map_sms`
+déclarées sur les triggers D.L.S.
 
 ---
 
@@ -18,8 +19,8 @@ Le flux standard est le suivant :
 
 1. un utilisateur envoie un message à l'agent ;
 2. le serveur vérifie l’identité et les droits d'envoi ;
-3. le texte est comparé aux acronymes ou règles de mapping ;
-4. si une correspondance est trouvée, une impulsion MQTT ou une réponse est envoyée.
+3. le texte est comparé aux commandes `mnemos_TRIGGER.map_sms`, d'abord exactement puis partiellement ;
+4. une correspondance unique déclenche une impulsion MQTT ; plusieurs résultats sont proposés sans exécution.
 
 ---
 
@@ -48,7 +49,7 @@ password = secret
 Le module traite les messages simples comme :
 
 - `ping` → répond par `Pong !` ;
-- un acronyme ou mot reconnu par le mapping → déclenche la commande associée ;
+- une commande reconnue par `map_sms` → déclenche le trigger associé ;
 - une requête inconnue → indique que rien n’a été trouvé.
 
 ### Envoi de messages
@@ -86,10 +87,11 @@ Le runtime s’appuie sur le cycle ABLS standard :
 Les appels HTTP partent vers les endpoints API locaux, notamment :
 
 - `/run/user/can_send_txt_cde`
-- `/run/mapping/search_txt`
+- `/run/trigger/search_txt` avec `{"texte":"COMMANDE"}`
 - `/run/users/wanna_be_notified`
 
-Les réactions de commande sont ensuite transmises via MQTT local au système de gestion des D.L.S.
+Les réactions sont transmises via MQTT local sur `SET_TRIGGER/<tech_id>/<acronyme>`,
+sans message retenu. Voir les [commandes SMS](sms.md) pour les déclarations et l'ordre de migration.
 
 ---
 
